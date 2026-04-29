@@ -20,7 +20,7 @@ FROM nginx:stable-alpine
 
 # Copiamos los archivos compilados desde la etapa anterior al servidor Nginx
 # NOTA: La ruta dist/ea-backoffice-g5/browser es la estándar en las últimas versiones de Angular
-COPY --from=build-step /app/dist/ea-backoffice-g5/browser /usr/share/nginx/html
+COPY --from=build-step /app/dist/EA_BACKOFFICE_G5/browser /usr/share/nginx/html
 
 # Exponemos el puerto 80 (puerto por defecto de Nginx)
 EXPOSE 80
