@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface GlobalStats {
   users: number;
@@ -22,7 +23,7 @@ export interface ReportStats {
   providedIn: 'root',
 })
 export class StatsService {
-  private apiUrl = 'http://localhost:1337/stats';
+  private apiUrl = environment.apiUrl + '/stats';
 
   constructor(private http: HttpClient) { }
 

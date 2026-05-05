@@ -11,6 +11,7 @@ import { Navbar } from '../navbar/navbar';
 import { HttpClient } from '@angular/common/http';
 import { catchError, of } from 'rxjs';
 import { ChangeDetectorRef } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-report-detail',
@@ -80,7 +81,7 @@ export class ReportDetail implements OnInit {
 
   fetchTargetDetails(report: Report): void {
     let endpoint = '';
-    const baseUrl = 'http://localhost:1337';
+    const baseUrl = environment.apiUrl;
 
     if (report.tipo === 'user') endpoint = `${baseUrl}/usuarios/${report.objetivoId}`;
     else if (report.tipo === 'post') endpoint = `${baseUrl}/posts/${report.objetivoId}`;
